@@ -1,0 +1,28 @@
+name: Build Windows Installer
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Publish self-contained EXE
+        run: dotnet publish .\src\AlphaCodeGlassInstaller.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: AlphaCodeGlassInstaller-win-x64
+          path: src/bin/Release/net8.0-windows/win-x64/publish/AlphaCodeGlassInstaller.exe
+          if-no-files-found: error
