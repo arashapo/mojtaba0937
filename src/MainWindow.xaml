@@ -24,7 +24,7 @@
             </Border>
             <StackPanel Margin="13,0,0,0" VerticalAlignment="Center">
               <TextBlock Text="AlphaCode Setup" FontSize="16" FontWeight="SemiBold"/>
-              <TextBlock Text="WINDOWS INSTALLATION WIZARD" FontSize="9" Foreground="#92A9C0" CharacterSpacing="180"/>
+              <TextBlock Text="WINDOWS INSTALLATION WIZARD" FontSize="9" Foreground="#92A9C0"/>
             </StackPanel>
           </StackPanel>
           <TextBlock Grid.Column="1" Text="●  SECURE LOCAL SETUP" Foreground="#91E5C2" FontSize="10" VerticalAlignment="Center"/>
@@ -34,7 +34,7 @@
         <Grid.ColumnDefinitions><ColumnDefinition Width="235"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
         <Border Grid.Column="0" Background="#24101A29" BorderBrush="#20FFFFFF" BorderThickness="0,0,1,0" Padding="22,28">
           <StackPanel>
-            <TextBlock Text="INSTALLATION" Foreground="#8FA8C2" FontSize="10" CharacterSpacing="180" Margin="4,0,0,22"/>
+            <TextBlock Text="INSTALLATION" Foreground="#8FA8C2" FontSize="10" Margin="4,0,0,22"/>
             <ItemsControl x:Name="StepList">
               <ItemsControl.ItemTemplate>
                 <DataTemplate>
